@@ -1,25 +1,28 @@
 from pathlib import Path
 import os
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'replace-this-with-a-secure-key'
 DEBUG = True
+
 ALLOWED_HOSTS = [
     "youth-system-management-production.up.railway.app",
     "localhost",
-    "127.0.0.1"
+    "127.0.0.1",
 ]
 
-
 INSTALLED_APPS = [
+    # Jazzmin must come before admin
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django.contrib.admin',
 
+    # your apps
     'users',
     'members',
     'roles',
@@ -27,7 +30,6 @@ INSTALLED_APPS = [
     'contributions',
     'attendance',
     'dashboard',
-    'jazzmin',
 ]
 
 MIDDLEWARE = [
@@ -38,7 +40,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    "django.middleware.csrf.CsrfViewMiddleware",
 ]
 
 ROOT_URLCONF = 'youth_system.urls'
@@ -46,7 +47,7 @@ ROOT_URLCONF = 'youth_system.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],  # <-- this line ensures Django finds dashboard.html
+        'DIRS': [BASE_DIR / 'templates'],  # ensures Django finds dashboard.html
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -58,7 +59,6 @@ TEMPLATES = [
         },
     },
 ]
-
 
 WSGI_APPLICATION = 'youth_system.wsgi.application'
 
@@ -77,18 +77,17 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
-LOGIN_URL= "/users/member-login/"
+LOGIN_URL = "/users/member-login/"
 LOGIN_REDIRECT_URL = "/members/dashboard/"
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://youth-system-management-production.up.railway.app"
-    
+    "https://youth-system-management-production.up.railway.app",
 ]
 
 # Jazzmin settings
 JAZZMIN_SETTINGS = {
     "site_title": "Youth System Admin",
-    "site_header": " Ndaro-ini Youth System Management",
+    "site_header": "Ndaro-ini Youth System Management",
     "site_brand": "Youth Admin",
     "welcome_sign": "Welcome to the Youth System Admin",
     "copyright": "Youth System © 2026",
@@ -113,8 +112,3 @@ JAZZMIN_SETTINGS = {
     "theme": "cosmo",  # Bootstrap theme (cosmo, flatly, lumen, etc.)
     "dark_mode_theme": "darkly",
 }
-
-
-
-
-
