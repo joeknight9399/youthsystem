@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ event.name }}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h1>{{ event.name }}</h1>
+<p>Type: {{ event.get_event_type_display }}</p>
+<p>Date: {{ event.date|date:"M d, Y H:i" }}</p>
+<p>Venue: {{ event.venue }}</p>
+
+<a href="{% url 'events_list' %}">Back to Events</a>
+</body>
+</html>

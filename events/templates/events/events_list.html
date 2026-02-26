@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Events</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h1>Events</h1>
+<a href="{% url 'create_event' %}">Create New Event</a>
+<ul>
+    {% for event in events %}
+        <li>
+            <a href="{% url 'event_detail' event.id %}">
+                {{ event.name }} - {{ event.get_event_type_display }} - {{ event.date|date:"M d, Y H:i" }}
+            </a>
+        </li>
+    {% empty %}
+        <li>No events available.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

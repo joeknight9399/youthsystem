@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Attendance List</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #89f7fe, #66a6ff); margin: 0; }
+header { background: #34495e; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
+header a { color: white; text-decoration: none; background: #e67e22; padding: 7px 12px; border-radius: 5px; }
+.container { padding: 25px; max-width: 1100px; margin: auto; background: rgba(255,255,255,0.95); border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+h1 { color: #2c3e50; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 15px; text-align: center; border-bottom: 1px solid #ddd; }
+th { background: #3498db; color: white; }
+tr:hover { background: #f1f1f1; }
+.status-Present { color: #27ae60; font-weight: bold; }
+.status-Absent { color: #c0392b; font-weight: bold; }
+.status-Late { color: #f39c12; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+    <span>Attendance List</span>
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+</header>
+
+<div class="container">
+    <h1>All Attendances</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Member</th>
+                <th>Event</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for attendance in attendances %}
+            <tr>
+                <td>{{ attendance.member.full_name }}</td>
+                <td>{{ attendance.event.name }}</td>
+                <td class="status-{{ attendance.status }}">{{ attendance.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+</head>
+<body>
+    <h1>Attendance Records</h1>
+    <table>
+        <tr><th>Member</th><th>Event</th><th>Status</th><th>Marked At</th><th>Notes</th></tr>
+        {% for record in records %}
+            <tr>
+                <td>{{ record.member.full_name }}</td>
+                <td>{{ record.event.title }}</td>
+                <td>{{ record.is_present|yesno:"Present,Absent" }}</td>
+                <td>{{ record.marked_at }}</td>
+                <td>{{ record.notes }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">No attendance records found</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Member Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #007bff;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    .container {
+      padding: 2rem;
+    }
+    h2 {
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 0.5rem;
+      margin-top: 2rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #fff;
+      margin: 0.5rem 0;
+      padding: 0.7rem;
+      border-radius: 4px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome, {{ data.member.name }}</h1>
+  </header>
+  <div class="container">
+    <h2>Member Details</h2>
+    <p><strong>Name:</strong> {{ data.member.name }}</p>
+    <p><strong>Email:</strong> {{ data.member.email }}</p>
+    <p><strong>Phone:</strong> {{ data.member.phone }}</p>
+    <p><strong>Gender:</strong> {{ data.member.gender }}</p>
+
+    <h2>Roles</h2>
+    <ul>
+      {% for role in data.roles %}
+        <li>{{ role }}</li>
+      {% empty %}
+        <li>No roles assigned.</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Upcoming Events</h2>
+    <ul>
+      {% for event in data.events %}
+        <li>{{ event.title }} - {{ event.date }}</li>
+      {% empty %}
+        <li>No upcoming events.</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Contributions</h2>
+    <ul>
+      {% for contribution in data.contributions %}
+        <li>{{ contribution.amount }} ({{ contribution.date }})</li>
+      {% empty %}
+        <li>No contributions recorded.</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Notifications</h2>
+    <ul>
+      {% for note in data.notifications %}
+        <li>{{ note.message }}</li>
+      {% empty %}
+        <li>No notifications.</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Attendance</h2>
+    <ul>
+      {% for record in data.attendance %}
+        <li>{{ record.event }} - {{ record.status }}</li>
+      {% empty %}
+        <li>No attendance records.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>

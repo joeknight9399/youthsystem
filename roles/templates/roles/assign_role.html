@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Assign Role</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="container">
+    <h1>Assign Role to Member</h1>
+
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="message {{ msg.tags }}">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Assign Role</button>
+    </form>
+
+    <a href="{% url 'roles_list' %}">Back to Roles List</a>
+</div>
+</body>
+</html>

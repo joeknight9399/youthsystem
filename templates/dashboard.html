@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Youth System Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; }
+        section { margin-bottom: 40px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>Youth System Dashboard</h1>
+
+    <!-- Upcoming Events -->
+    <section>
+        <h2>Upcoming Events</h2>
+        <ul>
+            {% for event in upcoming_events %}
+                <li><strong>{{ event.title }}</strong> — {{ event.date }} at {{ event.time }}</li>
+            {% empty %}
+                <li>No upcoming events</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <!-- Roles -->
+    <section>
+        <h2>Roles</h2>
+        <table>
+            <tr><th>Member</th><th>Role</th></tr>
+            {% for role in roles %}
+                <tr><td>{{ role.member.full_name }}</td><td>{{ role.name }}</td></tr>
+            {% empty %}
+                <tr><td colspan="2">No roles assigned</td></tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <!-- Contributions -->
+    <section>
+    <h2>Contributions</h2>
+    <table>
+        <tr><th>Member</th><th>Amount</th><th>Date</th></tr>
+        {% for c in contributions %}
+            <tr>
+                <td>{{ c.member.full_name }}</td>
+                <td>{{ c.amount }}</td>
+                <td>{{ c.date_contributed }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="3">No contributions recorded</td></tr>
+        {% endfor %}
+    </table>
+</section>
+
+
+    <!-- Attendance -->
+    <section>
+    <h2>Attendance Records</h2>
+    <table>
+        <tr><th>Member</th><th>Event</th><th>Status</th><th>Marked At</th><th>Notes</th></tr>
+        {% for record in attendance_records %}
+            <tr>
+                <td>{{ record.member.full_name }}</td>
+                <td>{{ record.event.title }}</td>
+                <td>{% if record.is_present %}Present{% else %}Absent{% endif %}</td>
+                <td>{{ record.marked_at }}</td>
+                <td>{{ record.notes }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">No attendance records yet</td></tr>
+        {% endfor %}
+    </table>
+</section>
+</body>
+</html>

@@ -1,0 +1,126 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "username": "alice",
+      "email": "alice@example.com",
+      "password": "pbkdf2_sha256$260000$dummy$dummyhash"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "username": "brian",
+      "email": "brian@example.com",
+      "password": "pbkdf2_sha256$260000$dummy$dummyhash"
+    }
+  },
+  {
+    "model": "members.member",
+    "pk": 1,
+    "fields": {
+      "user_link": 1,
+      "full_name": "Alice Mwangi",
+      "email": "alice@example.com",
+      "created_at": "2026-01-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "members.member",
+    "pk": 2,
+    "fields": {
+      "user_link": 2,
+      "full_name": "Brian Otieno",
+      "email": "brian@example.com",
+      "created_at": "2026-01-15T14:30:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 1,
+    "fields": {
+      "title": "Youth Fellowship",
+      "description": "Weekly fellowship meeting",
+      "date": "2026-02-28",
+      "time": "15:00:00"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 2,
+    "fields": {
+      "title": "Community Outreach",
+      "description": "Helping at the local hospital",
+      "date": "2026-03-05",
+      "time": "09:00:00"
+    }
+  },
+  {
+    "model": "roles.role",
+    "pk": 1,
+    "fields": {
+      "name": "Treasurer",
+      "member": 1
+    }
+  },
+  {
+    "model": "roles.role",
+    "pk": 2,
+    "fields": {
+      "name": "Secretary",
+      "member": 2
+    }
+  },
+  {
+    "model": "contributions.contribution",
+    "pk": 1,
+    "fields": {
+      "member": 1,
+      "amount": "500.00",
+      "date_contributed": "2026-02-20",
+      "notes": "Monthly tithe",
+      "status": "Received",
+      "updated_at": "2026-02-20T12:00:00Z",
+      "amount_paid": "500.00",
+      "event": null
+    }
+  },
+  {
+    "model": "contributions.contribution",
+    "pk": 2,
+    "fields": {
+      "member": 2,
+      "amount": "300.00",
+      "date_contributed": "2026-02-21",
+      "notes": "Donation for outreach",
+      "status": "Received",
+      "updated_at": "2026-02-21T09:00:00Z",
+      "amount_paid": "300.00",
+      "event": 2
+    }
+  },
+  {
+    "model": "attendance.attendance",
+    "pk": 1,
+    "fields": {
+      "member": 1,
+      "event": 1,
+      "is_present": true,
+      "marked_at": "2026-02-20T15:00:00Z",
+      "notes": "Arrived early"
+    }
+  },
+  {
+    "model": "attendance.attendance",
+    "pk": 2,
+    "fields": {
+      "member": 2,
+      "event": 1,
+      "is_present": false,
+      "marked_at": "2026-02-20T15:00:00Z",
+      "notes": "Was sick"
+    }
+  }
+]

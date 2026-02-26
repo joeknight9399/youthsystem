@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Event</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h1>Create New Event</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <label for="name">Event Name:</label>
+    <input type="text" name="name" required><br><br>
+
+    <label for="event_type">Event Type:</label>
+    <select name="event_type" required>
+        <option value="meeting">Meeting</option>
+        <option value="outreach">Outreach</option>
+        <option value="social">Social</option>
+        <option value="workshop">Workshop</option>
+    </select><br><br>
+
+    <label for="date">Date & Time:</label>
+    <input type="datetime-local" name="date" required><br><br>
+
+    <label for="venue">Venue:</label>
+    <input type="text" name="venue" required><br><br>
+
+    <button type="submit">Create Event</button>
+</form>
+
+<a href="{% url 'events_list' %}">Back to Events</a>
+</body>
+</html>

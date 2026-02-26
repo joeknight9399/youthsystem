@@ -1,0 +1,128 @@
+[
+  {
+    "model": "members.member",
+    "pk": 1,
+    "fields": {
+      "full_name": "John Doe",
+      "email": "john@example.com",
+      "phone": "123456789",
+      "username": "johndoe"
+    }
+  },
+  {
+    "model": "members.member",
+    "pk": 2,
+    "fields": {
+      "full_name": "Jane Smith",
+      "email": "jane@example.com",
+      "phone": "987654321",
+      "username": "janesmith"
+    }
+  },
+  {
+    "model": "members.member",
+    "pk": 3,
+    "fields": {
+      "full_name": "Michael Brown",
+      "email": "michael@example.com",
+      "phone": "555123456",
+      "username": "michaelb"
+    }
+  },
+
+  {
+    "model": "roles.role",
+    "pk": 1,
+    "fields": {
+      "name": "Treasurer",
+      "member": 1
+    }
+  },
+  {
+    "model": "roles.role",
+    "pk": 2,
+    "fields": {
+      "name": "Secretary",
+      "member": 2
+    }
+  },
+
+  {
+    "model": "events.event",
+    "pk": 1,
+    "fields": {
+      "title": "Youth Meeting",
+      "description": "Monthly youth fellowship",
+      "date": "2026-03-01",
+      "time": "15:00:00"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 2,
+    "fields": {
+      "title": "Fundraising Event",
+      "description": "Annual fundraising for community projects",
+      "date": "2026-04-15",
+      "time": "10:00:00"
+    }
+  },
+
+  {
+    "model": "contributions.contribution",
+    "pk": 1,
+    "fields": {
+      "member": 1,
+      "event": 2,
+      "amount": "100.00",
+      "amount_paid": "50.00",
+      "status": "Pending",
+      "date_contributed": "2026-02-20",
+      "notes": "Partial payment"
+    }
+  },
+  {
+    "model": "contributions.contribution",
+    "pk": 2,
+    "fields": {
+      "member": 2,
+      "event": 2,
+      "amount": "100.00",
+      "amount_paid": "100.00",
+      "status": "Received",
+      "date_contributed": "2026-02-21",
+      "notes": "Full payment"
+    }
+  },
+
+  {
+    "model": "attendance.attendance",
+    "pk": 1,
+    "fields": {
+      "member": 1,
+      "event": 1,
+      "is_present": true,
+      "notes": "Arrived on time"
+    }
+  },
+  {
+    "model": "attendance.attendance",
+    "pk": 2,
+    "fields": {
+      "member": 2,
+      "event": 1,
+      "is_present": false,
+      "notes": "Absent due to illness"
+    }
+  },
+  {
+    "model": "attendance.attendance",
+    "pk": 3,
+    "fields": {
+      "member": 3,
+      "event": 1,
+      "is_present": true,
+      "notes": "Participated actively"
+    }
+  }
+]

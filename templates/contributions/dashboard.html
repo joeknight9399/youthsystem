@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contributions Dashboard</title>
+</head>
+<body>
+    <h1>Contributions Dashboard</h1>
+
+    <h2>Members With Balances</h2>
+    <table>
+        <tr><th>Name</th><th>Total Expected</th><th>Total Paid</th><th>Balance</th></tr>
+        {% for m in members_with_balances %}
+            <tr>
+                <td>{{ m.full_name }}</td>
+                <td>{{ m.total_amount|default:"0" }}</td>
+                <td>{{ m.total_paid|default:"0" }}</td>
+                <td>{{ m.balance|default:"0" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">All members are settled</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>Members Without Contributions</h2>
+    <ul>
+        {% for m in members_without_contributions %}
+            <li>{{ m.full_name }} ({{ m.email }})</li>
+        {% empty %}
+            <li>Every member has contributed</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

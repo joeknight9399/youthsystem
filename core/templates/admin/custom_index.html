@@ -1,0 +1,13 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+  <div class="dashboard-module">
+    <h2>Pending Approvals</h2>
+    <p>There are <strong>{{ pending_count }}</strong> members awaiting approval.</p>
+    <p><a href="{% url 'admin:members_member_changelist' %}?user_link__is_active__exact=0">
+      Review Pending Members
+    </a></p>
+  </div>
+
+  {{ block.super }}
+{% endblock %}
