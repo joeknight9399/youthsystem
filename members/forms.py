@@ -1,33 +1,27 @@
 from django import forms
-from django.contrib.auth.models import User
 from .models import Member
+from django.contrib.auth.models import User
 
-class MemberCreationForm(forms.ModelForm):
-    username = forms.CharField(max_length=150, required=True)
-    password = forms.CharField(widget=forms.PasswordInput, required=True)
-    email = forms.EmailField(required=True)
-    full_name = forms.CharField(max_length=200, required=True)
-    contact = forms.CharField(max_length=20, required=False)
-
+class MemberForm(forms.ModelForm):
     class Meta:
         model = Member
-        fields = ['username', 'password', 'full_name', 'email', 'contact']
+        fields = ['user_link', 'full_name', 'contact', 'email', 'username']
+        widgets = {
+            'user_link': forms.Select(attrs={'class': 'form-select'}),
+            'full_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'contact': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Phone number'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'username': forms.TextInput(attrs={'class': 'form-control'}),
+        }
 
-    def save(self, commit=True):
-        # Create the User first
-        user = User.objects.create_user(
-            username=self.cleaned_data['username'],
-            password=self.cleaned_data['password'],
-            email=self.cleaned_data['email'],
-            first_name=self.cleaned_data['full_name'].split(' ')[0],
-            last_name=' '.join(self.cleaned_data['full_name'].split(' ')[1:]) if len(self.cleaned_data['full_name'].split(' ')) > 1 else ''
-        )
 
-        # Then create the Member profile
-        member = Member.objects.create(
-            user=user,
-            full_name=self.cleaned_data['full_name'],
-            contact=self.cleaned_data['contact'],
-            email=self.cleaned_data['email']
-        )
-        return member
+class UserForm(forms.ModelForm):
+    password = forms.CharField(widget=forms.PasswordInput(attrs={'class': 'form-control'}))
+
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'password']
+        widgets = {
+            'username': forms.TextInput(attrs={'class': 'form-control'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+        }

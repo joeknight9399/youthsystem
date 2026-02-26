@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4>{{ member.full_name }}</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Contact:</strong> {{ member.contact }}</p>
+      <p><strong>Email:</strong> {{ member.email }}</p>
+      <p><strong>Username:</strong> {{ member.username }}</p>
+      <p><strong>Joined:</strong> {{ member.created_at|date:"M d, Y H:i" }}</p>
+    </div>
+    <div class="card-footer">
+      <a href="{% url 'member_update' member.id %}" class="btn btn-warning btn-sm">Edit</a>
+      <a href="{% url 'member_list' %}" class="btn btn-secondary btn-sm">Back to Members</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

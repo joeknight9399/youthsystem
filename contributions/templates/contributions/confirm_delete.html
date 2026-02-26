@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-danger text-white">
+      <h4>Confirm Delete</h4>
+    </div>
+    <div class="card-body">
+      <p>Are you sure you want to delete the contribution for <strong>{{ contribution.member.full_name }}</strong> ({{ contribution.amount }} on {{ contribution.date_contributed }})?</p>
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'contributions:contribution_list' %}" class="btn btn-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

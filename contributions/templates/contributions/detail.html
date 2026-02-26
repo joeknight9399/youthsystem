@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-info text-white">
+      <h4>Contribution Details</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Member:</strong> {{ contribution.member.full_name }}</p>
+      <p><strong>Event:</strong> {{ contribution.event.title|default:"-" }}</p>
+      <p><strong>Amount:</strong> {{ contribution.amount }}</p>
+      <p><strong>Paid:</strong> {{ contribution.amount_paid }}</p>
+      <p><strong>Balance:</strong> {{ contribution.balance }}</p>
+      <p><strong>Status:</strong> {{ contribution.status }}</p>
+      <p><strong>Date Contributed:</strong> {{ contribution.date_contributed|date:"Y-m-d" }}</p>
+      <p><strong>Notes:</strong> {{ contribution.notes|default:"-" }}</p>
+      <a href="{% url 'contributions:contribution_update' contribution.id %}" class="btn btn-warning">Edit</a>
+      <a href="{% url 'contributions:contribution_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

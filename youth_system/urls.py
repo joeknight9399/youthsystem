@@ -18,8 +18,12 @@ from django.contrib import admin
 from django.urls import path
 from .views import DashboardView
 from django.urls import include
+from dashboard.views import dashboard_view
+
+
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("dashboard/", dashboard_view, name="dashboard"),
     path("dashboard/", include("dashboard.urls")),
     path("members/", include("members.urls")),
     path("roles/", include("roles.urls")),
@@ -30,5 +34,6 @@ urlpatterns = [
     path("users/", include("users.urls")),
     path("members/", include(("members.urls", "members"), namespace="members")),
     path("dashboard/", include(("dashboard.urls", "dashboard"), namespace="dashboard")),
+    path('contributions/', include('contributions.urls')),
 
 ]

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4>Contributions</h4>
+      <a href="{% url 'contributions:contribution_create' %}" class="btn btn-light btn-sm float-end">Add Contribution</a>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Event</th>
+            <th>Amount</th>
+            <th>Paid</th>
+            <th>Balance</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in contributions %}
+          <tr>
+            <td>{{ c.member.full_name }}</td>
+            <td>{{ c.event.title|default:"-" }}</td>
+            <td>{{ c.amount }}</td>
+            <td>{{ c.amount_paid }}</td>
+            <td>{{ c.balance }}</td>
+            <td>{{ c.status }}</td>
+            <td>{{ c.date_contributed|date:"Y-m-d" }}</td>
+            <td>
+              <a href="{% url 'contributions:contribution_detail' c.id %}" class="btn btn-info btn-sm">View</a>
+              <a href="{% url 'contributions:contribution_update' c.id %}" class="btn btn-warning btn-sm">Edit</a>
+              <a href="#" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal{{ c.id }}">Delete</a>
+
+              <!-- Delete Modal -->
+              <div class="modal fade" id="deleteModal{{ c.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                      <h5 class="modal-title">Confirm Delete</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                      Delete contribution for {{ c.member.full_name }} ({{ c.amount }} on {{ c.date_contributed }})?
+                    </div>
+                    <div class="modal-footer">
+                      <form method="post" action="{% url 'contributions:contribution_delete' c.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                      </form>
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" class="text-center">No contributions found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

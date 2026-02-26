@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4>Roles</h4>
+      <a href="{% url 'roles:role_create' %}" class="btn btn-light btn-sm float-end">Add Role</a>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Role Name</th>
+            <th>Member</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for role in roles %}
+          <tr>
+            <td>{{ role.name }}</td>
+            <td>{{ role.member.full_name }}</td>
+            <td>
+              <a href="{% url 'roles:role_detail' role.id %}" class="btn btn-info btn-sm">View</a>
+              <a href="{% url 'roles:role_update' role.id %}" class="btn btn-warning btn-sm">Edit</a>
+              <a href="#" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal{{ role.id }}">Delete</a>
+
+              <!-- Delete Confirmation Modal -->
+              <div class="modal fade" id="deleteModal{{ role.id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ role.id }}" aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                      <h5 class="modal-title" id="deleteModalLabel{{ role.id }}">Confirm Delete</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      Are you sure you want to delete <strong>{{ role.name }}</strong> for {{ role.member.full_name }}?
+                    </div>
+                    <div class="modal-footer">
+                      <form method="post" action="{% url 'roles:role_delete' role.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                      </form>
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3" class="text-center">No roles found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

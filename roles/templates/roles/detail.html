@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-info text-white">
+      <h4>Role Details</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Role Name:</strong> {{ role.name }}</p>
+      <p><strong>Member:</strong> {{ role.member.full_name }}</p>
+      <a href="{% url 'roles:role_update' role.id %}" class="btn btn-warning">Edit</a>
+      <a href="{% url 'roles:role_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

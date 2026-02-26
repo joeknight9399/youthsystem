@@ -1,164 +1,294 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
     <title>Youth System Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
     <style>
-        body { background:white; }
+        body { background: #f8f9fa; color: #343a40; }
         .dashboard-header {
-            background: linear-gradient(135deg, #f0c81a, #b20ddb);
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
             color: white;
             padding: 2rem;
             border-radius: 0.5rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             text-align: center;
         }
         .card h5 { font-weight: 600; }
         .section-title {
             border-left: 5px solid #0d6efd;
             padding-left: 10px;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             margin-bottom: 1rem;
-            font-weight: bold;
-            color: #343a40;
+            font-weight: 700;
+            color: #212529;
         }
+        .nav-brand { font-weight: 700; letter-spacing: 0.3px; }
+        .stat-card .fs-4 { font-weight: 700; }
+        .small-muted { color: #6c757d; font-size: 0.9rem; }
+        .list-item-meta { font-size: 0.9rem; color: #6c757d; }
+        .card-shadow { box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+        .btn-add-user { background: linear-gradient(90deg,#198754,#20c997); color: #fff; border: none; }
+        .btn-add-user:hover { opacity: .95; color: #fff; }
     </style>
 </head>
 <body>
+    <!-- Top navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+      <div class="container">
+        <a class="navbar-brand nav-brand" href="{% url 'dashboard:index' %}">Ndaro-ini Youth</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="{% url 'members:member_list' %}">Members</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'roles:role_list' %}">Roles</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'attendance:attendance_list' %}">Attendance</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'contributions:contribution_list' %}">Contributions</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'events:event_list' %}">Events</a></li>
+          </ul>
+
+          <ul class="navbar-nav ms-auto align-items-center">
+           
+            <!-- Add User: opens in-app user creation form -->
+<a class="btn btn-add-user btn-sm" href="{% url 'dashboard:user_create' %}">
+  <i class="bi bi-person-plus"></i> Add User
+</a>
+
+
+            <!-- Manage Users: quick link to admin user list -->
+            <li class="nav-item me-2">
+              <a class="btn btn-outline-info btn-sm" href="/admin/auth/user/">
+                <i class="bi bi-people"></i> Manage Users
+              </a>
+            </li>
+
+            <li class="nav-item me-2">
+              <a class="btn btn-outline-secondary btn-sm" href="{% url 'admin:logout' %}">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
     <div class="container mt-4">
         <!-- Header -->
-        <div class="dashboard-header shadow">
-            <h1 class="mb-0">Ndaro-ini Youth System Dashboard</h1>
-            <p class="lead">Overview of finances, attendance, and roles</p>
+        <div class="dashboard-header card-shadow">
+            <h1 class="mb-1">Administrator Dashboard</h1>
+            <p class="lead mb-0">Unified view of finances, attendance, members, roles, and events</p>
         </div>
 
-        <!-- Summary Statistics -->
-        <div class="section-title">Summary Statistics</div>
+        <!-- Top stats row -->
         <div class="row g-3">
             <div class="col-md-3">
-                <div class="card text-bg-primary shadow-sm">
+                <div class="card stat-card card-shadow text-bg-primary text-white">
                     <div class="card-body text-center">
                         <h5 class="card-title">Expected Money</h5>
-                        <p class="card-text fs-4">{{ total_expected }}</p>
+                        <p class="fs-4">{{ total_expected }}</p>
+                        <p class="small-muted">Projected contributions</p>
+                        <a href="{% url 'contributions:contribution_list' %}" class="btn btn-light btn-sm mt-2">Manage Contributions</a>
                     </div>
                 </div>
             </div>
+
             <div class="col-md-3">
-                <div class="card text-bg-success shadow-sm">
+                <div class="card stat-card card-shadow text-bg-success text-white">
                     <div class="card-body text-center">
                         <h5 class="card-title">Received Money</h5>
-                        <p class="card-text fs-4">{{ total_received }}</p>
+                        <p class="fs-4">{{ total_received }}</p>
+                        <p class="small-muted">Total payments received</p>
+                        <a href="{% url 'contributions:contribution_list' %}" class="btn btn-light btn-sm mt-2">Manage Contributions</a>
                     </div>
                 </div>
             </div>
+
             <div class="col-md-3">
-                <div class="card text-bg-danger shadow-sm">
+                <div class="card stat-card card-shadow text-bg-danger text-white">
                     <div class="card-body text-center">
                         <h5 class="card-title">Outstanding Debt</h5>
-                        <p class="card-text fs-4">{{ total_balance }}</p>
+                        <p class="fs-4">{{ total_balance }}</p>
+                        <p class="small-muted">Amount pending collection</p>
+                        <a href="{% url 'contributions:contribution_list' %}" class="btn btn-light btn-sm mt-2">Manage Contributions</a>
                     </div>
                 </div>
             </div>
+
             <div class="col-md-3">
-                <div class="card text-bg-info shadow-sm">
+                <div class="card stat-card card-shadow text-bg-info text-white">
                     <div class="card-body text-center">
-                        <h5 class="card-title">Attendance %</h5>
-                        <p class="card-text fs-4">{{ attendance_percentage }}%</p>
+                        <h5 class="card-title">Attendance</h5>
+                        <p class="fs-4">{{ attendance_percentage }}%</p>
+                        <p class="small-muted">Overall attendance rate</p>
+                        <a href="{% url 'attendance:attendance_list' %}" class="btn btn-light btn-sm mt-2">Manage Attendance</a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Members With Balances -->
-        <div class="section-title">Members With Balances</div>
-        <div class="table-responsive">
-            <table class="table table-striped table-hover shadow-sm">
-                <thead class="table-dark">
-                    <tr><th>Name</th><th>Total Expected</th><th>Total Paid</th><th>Balance</th></tr>
-                </thead>
-                <tbody>
-                    {% for m in members_with_balances %}
-                        <tr>
-                            <td><a href="{% url 'members:member_detail' m.pk %}" class="text-decoration-none">{{ m.full_name }}</a></td>
-                            <td>{{ m.total_amount|default:"0" }}</td>
-                            <td>{{ m.total_paid|default:"0" }}</td>
-                            <td class="text-danger fw-bold">{{ m.balance|default:"0" }}</td>
-                        </tr>
-                    {% empty %}
-                        <tr><td colspan="4">All members are settled</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <!-- Members and Roles row -->
+        <div class="row mt-4 g-3">
+            <div class="col-lg-6">
+                <div class="card card-shadow">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>Members</strong>
+                            <div class="small-muted">Total members: <strong>{{ total_members }}</strong></div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'members:member_create' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-person-plus"></i> Add Member</a>
+                            <a href="{% url 'members:member_list' %}" class="btn btn-primary btn-sm">Manage Members</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="section-title">Members With Balances</div>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead class="table-light">
+                                    <tr><th>Name</th><th class="text-end">Expected</th><th class="text-end">Paid</th><th class="text-end">Balance</th></tr>
+                                </thead>
+                                <tbody>
+                                    {% for m in members_with_balances %}
+                                        <tr>
+                                            <td><a href="{% url 'members:member_detail' m.pk %}">{{ m.full_name }}</a></td>
+                                            <td class="text-end">{{ m.total_amount|default:"0" }}</td>
+                                            <td class="text-end">{{ m.total_paid|default:"0" }}</td>
+                                            <td class="text-end text-danger fw-bold">{{ m.balance|default:"0" }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr><td colspan="4" class="text-center small-muted">All members are settled</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-title">Members Without Contributions</div>
+                        <ul class="list-group list-group-flush">
+                            {% for m in members_without_contributions %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <a href="{% url 'members:member_detail' m.pk %}" class="fw-bold">{{ m.full_name }}</a>
+                                        <div class="list-item-meta">{{ m.email }}</div>
+                                    </div>
+                                    <a href="{% url 'contributions:contribution_create' %}?member={{ m.pk }}" class="btn btn-outline-primary btn-sm">Add Contribution</a>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item small-muted">Every member has contributed</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card card-shadow">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>Roles</strong>
+                            <div class="small-muted">Total roles: <strong>{{ total_roles }}</strong></div>
+                        </div>
+                        <a href="{% url 'roles:role_list' %}" class="btn btn-secondary btn-sm">Manage Roles</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="section-title">Assigned Roles</div>
+                        <ul class="list-group list-group-flush">
+                            {% for role in roles %}
+                                <li class="list-group-item">
+                                    <a href="{% url 'members:member_detail' role.member.pk %}" class="fw-bold">{{ role.member.full_name }}</a>
+                                    <div class="list-item-meta">{{ role.name }}</div>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item small-muted">No roles assigned</li>
+                            {% endfor %}
+                        </ul>
+
+                        <div class="section-title">Quick Actions</div>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'roles:role_create' %}" class="btn btn-outline-secondary btn-sm">Add Role</a>
+                            <a href="{% url 'members:member_create' %}" class="btn btn-outline-primary btn-sm">Add Member</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Members Without Contributions -->
-        <div class="section-title">Members Without Contributions</div>
-        <ul class="list-group shadow-sm">
-            {% for m in members_without_contributions %}
-                <li class="list-group-item">
-                    <a href="{% url 'members:member_detail' m.pk %}" class="fw-bold">{{ m.full_name }}</a> ({{ m.email }})
-                </li>
-            {% empty %}
-                <li class="list-group-item">Every member has contributed</li>
-            {% endfor %}
-        </ul>
+        <!-- Events and Recent Attendance row -->
+        <div class="row mt-4 g-3">
+            <div class="col-lg-6">
+                <div class="card card-shadow">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <strong>Upcoming Events</strong>
+                        <a href="{% url 'events:event_list' %}" class="btn btn-info btn-sm">Manage Events</a>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% for e in upcoming_events %}
+                                <li class="list-group-item">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <strong>{{ e.title }}</strong>
+                                            <div class="list-item-meta">{{ e.date }} at {{ e.time }} — {{ e.venue }}</div>
+                                        </div>
+                                        <div class="text-end">
+                                            <a href="{% url 'events:event_detail' e.pk %}" class="btn btn-outline-info btn-sm">View</a>
+                                        </div>
+                                    </div>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item small-muted">No upcoming events</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
-        <!-- Upcoming Events -->
-        <div class="section-title">Upcoming Events</div>
-        <ul class="list-group shadow-sm">
-            {% for e in upcoming_events %}
-                <li class="list-group-item">
-                    <i class="bi bi-calendar-event text-primary"></i> <strong>{{ e.title }}</strong> — {{ e.date }} {{ e.time }}    <h6><strong>venue:</strong> {{ e.venue }} </h6>
-                    
-                </li>
-            {% empty %}
-                <li class="list-group-item">No upcoming events</li>
-            {% endfor %}
-        </ul>
-
-        <!-- Recent Attendance -->
-        <div class="section-title">Recent Attendance</div>
-        <div class="table-responsive">
-            <table class="table table-bordered table-hover shadow-sm">
-                <thead class="table-dark">
-                    <tr><th>Member</th><th>Event</th><th>Status</th><th>Marked At</th><th>Notes</th></tr>
-                </thead>
-                <tbody>
-                    {% for record in attendance_records %}
-                        <tr>
-                            <td><a href="{% url 'members:member_detail' record.member.pk %}" class="text-decoration-none">{{ record.member.full_name }}</a></td>
-                            <td>{{ record.event.title }}</td>
-                            <td>
-                                {% if record.is_present %}
-                                    <i class="bi bi-check-circle-fill text-success"></i> Present
-                                {% else %}
-                                    <i class="bi bi-x-circle-fill text-danger"></i> Absent
-                                {% endif %}
-                            </td>
-                            <td>{{ record.marked_at }}</td>
-                            <td>{{ record.notes }}</td>
-                        </tr>
-                    {% empty %}
-                        <tr><td colspan="5">No attendance records</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+            <div class="col-lg-6">
+                <div class="card card-shadow">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <strong>Recent Attendance</strong>
+                        <a href="{% url 'attendance:attendance_list' %}" class="btn btn-success btn-sm">Manage Attendance</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead class="table-light">
+                                    <tr><th>Member</th><th>Event</th><th>Status</th><th>Marked At</th></tr>
+                                </thead>
+                                <tbody>
+                                    {% for record in attendance_records %}
+                                        <tr>
+                                            <td><a href="{% url 'members:member_detail' record.member.pk %}">{{ record.member.full_name }}</a></td>
+                                            <td>{{ record.event.title }}</td>
+                                            <td>
+                                                {% if record.is_present %}
+                                                    <span class="text-success"><i class="bi bi-check-circle-fill"></i> Present</span>
+                                                {% else %}
+                                                    <span class="text-danger"><i class="bi bi-x-circle-fill"></i> Absent</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ record.marked_at|date:"Y-m-d H:i" }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr><td colspan="4" class="text-center small-muted">No attendance records</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Roles -->
-        <div class="section-title">Roles</div>
-        <ul class="list-group shadow-sm mb-5">
-            {% for role in roles %}
-                <li class="list-group-item">
-                    <a href="{% url 'members:member_detail' role.member.pk %}" class="fw-bold">{{ role.member.full_name }}</a> — {{ role.name }}
-                </li>
-            {% empty %}
-                <li class="list-group-item">No roles assigned</li>
-            {% endfor %}
-        </ul>
+        <div class="text-center my-4 small-muted">
+            © {% now "Y" %} Ndaro-ini Youth System
+        </div>
     </div>
 
     <!-- Bootstrap JS -->

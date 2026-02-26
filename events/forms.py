@@ -1,11 +1,14 @@
-# events/forms.py
 from django import forms
 from .models import Event
 
 class EventForm(forms.ModelForm):
     class Meta:
         model = Event
-        fields = ['name', 'event_type', 'date', 'venue']
+        fields = ['title', 'description', 'venue', 'date', 'time']
         widgets = {
-            'date': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
+            'venue': forms.TextInput(attrs={'class': 'form-control'}),
+            'date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'time': forms.TimeInput(attrs={'class': 'form-control', 'type': 'time'}),
         }

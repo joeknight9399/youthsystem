@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-info text-white">
+      <h4>Attendance Details</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Member:</strong> {{ record.member.full_name }}</p>
+      <p><strong>Event:</strong> {{ record.event.title }}</p>
+      <p><strong>Present:</strong> {{ record.is_present|yesno:"Yes,No" }}</p>
+      <p><strong>Marked At:</strong> {{ record.marked_at|date:"Y-m-d H:i" }}</p>
+      <p><strong>Notes:</strong> {{ record.notes|default:"-" }}</p>
+      <a href="{% url 'attendance:attendance_update' record.id %}" class="btn btn-warning">Edit</a>
+      <a href="{% url 'attendance:attendance_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
