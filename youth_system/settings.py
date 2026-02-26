@@ -18,6 +18,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.admin',
 
     'users',
     'members',
@@ -26,6 +27,7 @@ INSTALLED_APPS = [
     'contributions',
     'attendance',
     'dashboard',
+    'jazzmin',
 ]
 
 MIDDLEWARE = [
@@ -80,7 +82,38 @@ LOGIN_REDIRECT_URL = "/members/dashboard/"
 
 CSRF_TRUSTED_ORIGINS = [
     "https://youth-system-management-production.up.railway.app"
+    
 ]
+
+# Jazzmin settings
+JAZZMIN_SETTINGS = {
+    "site_title": "Youth System Admin",
+    "site_header": " Ndaro-ini Youth System Management",
+    "site_brand": "Youth Admin",
+    "welcome_sign": "Welcome to the Youth System Admin",
+    "copyright": "Youth System © 2026",
+    "search_model": ["members.Member", "users.User"],
+
+    # Sidebar
+    "show_sidebar": True,
+    "navigation_expanded": True,
+
+    # Icons (FontAwesome)
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "members.Member": "fas fa-user",
+        "users.User": "fas fa-user-shield",
+        "events.Event": "fas fa-calendar-alt",
+        "contributions.Contribution": "fas fa-donate",
+        "attendance.Attendance": "fas fa-check-circle",
+        "roles.Role": "fas fa-id-badge",
+    },
+
+    # UI tweaks
+    "theme": "cosmo",  # Bootstrap theme (cosmo, flatly, lumen, etc.)
+    "dark_mode_theme": "darkly",
+}
+
 
 
 
