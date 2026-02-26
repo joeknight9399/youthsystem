@@ -4,7 +4,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'replace-this-with-a-secure-key'
 DEBUG = True
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = [
+    "youth-system-management-production.up.railway.app",
+    "localhost",
+    "127.0.0.1"
+]
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -72,3 +77,11 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 LOGIN_URL= "/users/member-login/"
 LOGIN_REDIRECT_URL = "/members/dashboard/"
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://youth-system-management-production.up.railway.app"
+]
+
+
+
+
