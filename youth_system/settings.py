@@ -3,7 +3,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'replace-this-with-a-secure-key'
-DEBUG = False
+DEBUG = True
 ALLOWED_HOSTS = ["web-production-89a4d.up.railway.app", "localhost", "127.0.0.1"]
 
 INSTALLED_APPS = [
@@ -71,3 +71,10 @@ STATIC_URL = 'static/'
 
 LOGIN_URL= "/users/member-login/"
 LOGIN_REDIRECT_URL = "/members/dashboard/"
+
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://web-production-89a4d.up.railway.app",
+    "http://127.0.0.1",
+    "http://localhost",
+]
