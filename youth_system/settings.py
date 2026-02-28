@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     'contributions',
     'attendance',
     'dashboard',
+    
 ]
 
 MIDDLEWARE = [
@@ -32,6 +33,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     "django.middleware.csrf.CsrfViewMiddleware",
+    
 ]
 
 ROOT_URLCONF = 'youth_system.urls'
@@ -78,3 +80,25 @@ CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1",
     "http://localhost",
 ]
+
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 8},  
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+    },
+]
+
+SESSION_COOKIE_SECURE = True   
+CSRF_COOKIE_SECURE = True      
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True  
+
