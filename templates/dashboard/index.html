@@ -1,297 +1,181 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Youth System Dashboard</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ndaro-ini Youth • Dashboard</title>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <style>
-        body { background: #f8f9fa; color: #343a40; }
-        .dashboard-header {
-            background: linear-gradient(135deg, #0d6efd, #6610f2);
-            color: white;
-            padding: 2rem;
-            border-radius: 0.5rem;
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
-        .card h5 { font-weight: 600; }
-        .section-title {
-            border-left: 5px solid #0d6efd;
-            padding-left: 10px;
-            margin-top: 1.5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-            color: #212529;
-        }
-        .nav-brand { font-weight: 700; letter-spacing: 0.3px; }
-        .stat-card .fs-4 { font-weight: 700; }
-        .small-muted { color: #6c757d; font-size: 0.9rem; }
-        .list-item-meta { font-size: 0.9rem; color: #6c757d; }
-        .card-shadow { box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
-        .btn-add-user { background: linear-gradient(90deg,#198754,#20c997); color: #fff; border: none; }
-        .btn-add-user:hover { opacity: .95; color: #fff; }
-    </style>
+<style>
+:root{
+  --sidebar-width:260px;
+  --accent-1:#0d6efd;
+  --accent-2:#6610f2;
+  --card-radius:12px;
+  --muted:#6b7280;
+}
+
+body{ background:#f1f5f9; font-size:.95rem; min-height:100vh; transition:.3s; color:#0f172a; padding-bottom:80px; }
+.dark-mode{ background:#0b1220; color:#e6eef8; }
+.dark-mode .card{ background:#0f1724; color:#e6eef8; }
+.dark-mode .sidebar{ background: linear-gradient(180deg,#0b5be6,#4b2bd6); }
+.dark-mode .topbar{ background:#0f1724; color:#e6eef8; }
+.dark-mode .table thead{ background:#0b1220; color:#e6eef8; }
+
+.sidebar{
+  position:fixed; top:0; left:0; height:100%; width:var(--sidebar-width);
+  background:linear-gradient(180deg,var(--accent-1),var(--accent-2)); color:white; padding-top:22px; z-index:1030; overflow:auto;
+}
+.sidebar .brand{ font-weight:700; padding:0 20px 12px 20px; font-size:1.05rem; }
+.sidebar a, .sidebar button.btn-link{ color:rgba(255,255,255,0.95); padding:10px 18px; display:block; text-decoration:none; border-radius:8px; margin:4px 10px; text-align:left; }
+.sidebar a:hover, .sidebar button.btn-link:hover{ background:rgba(255,255,255,.08); text-decoration:none; }
+.sidebar .nav-section{ margin-top:10px; padding-top:6px; border-top:1px solid rgba(255,255,255,.06); }
+.main{ margin-left:var(--sidebar-width); padding:22px; transition:.25s; }
+
+.card{ border:none; border-radius:var(--card-radius); box-shadow:0 6px 18px rgba(15,23,42,0.06); }
+.card:hover{ transform:translateY(-3px); transition:.2s; }
+.stat-icon{ font-size:28px; opacity:.95; }
+.topbar{ background:white; padding:10px 16px; border-radius:10px; margin-bottom:18px; display:flex; gap:12px; align-items:center; justify-content:space-between; box-shadow:0 6px 18px rgba(15,23,42,0.04); }
+.fab{ position:fixed; bottom:25px; right:25px; width:60px; height:60px; border-radius:50%; font-size:26px; z-index:1040; box-shadow:0 8px 20px rgba(15,23,42,0.12); }
+.kpi{ border-radius:12px; padding:18px; }
+.table thead th{ vertical-align:middle; }
+.small-muted{ color:var(--muted); font-size:.85rem; }
+.quick-links .btn{ margin-right:8px; margin-bottom:8px; }
+.sidebar-footer{ position:sticky; bottom:0; padding:12px 18px; background:linear-gradient(180deg, rgba(0,0,0,0.03), transparent); margin-top:18px; }
+.card-compact{ padding:14px; }
+.table-hover tbody tr:hover{ background:rgba(13,110,253,0.03); }
+
+@media (max-width:991px){ .sidebar{ transform:translateX(-110%); transition:.25s; position:fixed; } .sidebar.open{ transform:translateX(0); } .main{ margin-left:0; padding:16px; } }
+@media (max-width:575px){ .topbar .search-wrap input{ min-width:120px; } .topbar{ flex-direction:column; align-items:stretch; gap:10px; } }
+</style>
 </head>
+
 <body>
-    <!-- Top navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-      <div class="container">
-        <a class="navbar-brand nav-brand" href="{% url 'dashboard:index' %}">Ndaro-ini Youth</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
 
-        <div class="collapse navbar-collapse" id="navMenu">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link" href="{% url 'members:member_list' %}">Members</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'roles:role_list' %}">Roles</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'attendance:attendance_list' %}">Attendance</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'contributions:contribution_list' %}">Contributions</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'events:event_list' %}">Events</a></li>
-          </ul>
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="brand text-center">Ndaro-ini Youth<br><small class="small-muted">Community Dashboard</small></div>
+  <nav class="mt-3">
+    <a href="{% url 'dashboard:index' %}"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+    <a href="{% url 'members:member_list' %}"><i class="bi bi-people me-2"></i> Members</a>
+    <a href="{% url 'roles:role_list' %}"><i class="bi bi-person-badge me-2"></i> Roles</a>
+    <a href="{% url 'attendance:attendance_list' %}"><i class="bi bi-check2-square me-2"></i> Attendance</a>
+    <a href="{% url 'contributions:contribution_list' %}"><i class="bi bi-cash-stack me-2"></i> Contributions</a>
+    <a href="{% url 'events:event_list' %}"><i class="bi bi-calendar-event me-2"></i> Events</a>
 
-          <ul class="navbar-nav ms-auto align-items-center">
-           
-            <!-- Add User: opens in-app user creation form -->
-<a class="btn btn-add-user btn-sm" href="{% url 'dashboard:user_create' %}">
-  <i class="bi bi-person-plus"></i> Add User
-</a>
-
-
-            <!-- Manage Users: quick link to admin user list -->
-            <li class="nav-item me-2">
-              <a class="btn btn-outline-info btn-sm" href="/admin/auth/user/">
-                <i class="bi bi-people"></i> Manage Users
-              </a>
-            </li>
-
-            <li class="nav-item me-2">
-              <a class="btn btn-outline-secondary btn-sm" href="{% url 'admin:logout' %}">Logout</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
-    <div class="container mt-4">
-        <!-- Header -->
-        <div class="dashboard-header card-shadow">
-            <h1 class="mb-1">Administrator Dashboard</h1>
-            <p class="lead mb-0">Unified view of finances, attendance, members, roles, and events</p>
-        </div>
-
-        <!-- Top stats row -->
-        <div class="row g-3">
-            <div class="col-md-3">
-                <div class="card stat-card card-shadow text-bg-primary text-white">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">Expected Money</h5>
-                        <p class="fs-4">{{ total_expected }}</p>
-                        <p class="small-muted">Projected contributions</p>
-                        <a href="{% url 'contributions:contribution_list' %}" class="btn btn-light btn-sm mt-2">Manage Contributions</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="card stat-card card-shadow text-bg-success text-white">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">Received Money</h5>
-                        <p class="fs-4">{{ total_received }}</p>
-                        <p class="small-muted">Total payments received</p>
-                        <a href="{% url 'contributions:contribution_list' %}" class="btn btn-light btn-sm mt-2">Manage Contributions</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="card stat-card card-shadow text-bg-danger text-white">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">Outstanding Debt</h5>
-                        <p class="fs-4">{{ total_balance }}</p>
-                        <p class="small-muted">Amount pending collection</p>
-                        <a href="{% url 'contributions:contribution_list' %}" class="btn btn-light btn-sm mt-2">Manage Contributions</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="card stat-card card-shadow text-bg-info text-white">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">Attendance</h5>
-                        <p class="fs-4">{{ attendance_percentage }}%</p>
-                        <p class="small-muted">Overall attendance rate</p>
-                        <a href="{% url 'attendance:attendance_list' %}" class="btn btn-light btn-sm mt-2">Manage Attendance</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Members and Roles row -->
-        <div class="row mt-4 g-3">
-            <div class="col-lg-6">
-                <div class="card card-shadow">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <div>
-                            <strong>Members</strong>
-                            <div class="small-muted">Total members: <strong>{{ total_members }}</strong></div>
-                        </div>
-                        <div class="d-flex gap-2">
-                            <a href="{% url 'members:member_create' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-person-plus"></i> Add Member</a>
-                            <a href="{% url 'members:member_list' %}" class="btn btn-primary btn-sm">Manage Members</a>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="section-title">Members With Balances</div>
-                        <div class="table-responsive">
-                            <table class="table table-sm table-hover">
-                                <thead class="table-light">
-                                    <tr><th>Name</th><th class="text-end">Expected</th><th class="text-end">Paid</th><th class="text-end">Balance</th></tr>
-                                </thead>
-                                <tbody>
-                                    {% for m in members_with_balances %}
-                                        <tr>
-                                            <td><a href="{% url 'members:member_detail' m.pk %}">{{ m.full_name }}</a></td>
-                                            <td class="text-end">{{ m.total_amount|default:"0" }}</td>
-                                            <td class="text-end">{{ m.total_paid|default:"0" }}</td>
-                                            <td class="text-end text-danger fw-bold">{{ m.balance|default:"0" }}</td>
-                                        </tr>
-                                    {% empty %}
-                                        <tr><td colspan="4" class="text-center small-muted">All members are settled</td></tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div class="section-title">Members Without Contributions</div>
-                        <ul class="list-group list-group-flush">
-                            {% for m in members_without_contributions %}
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <a href="{% url 'members:member_detail' m.pk %}" class="fw-bold">{{ m.full_name }}</a>
-                                        <div class="list-item-meta">{{ m.email }}</div>
-                                    </div>
-                                    <a href="{% url 'contributions:contribution_create' %}?member={{ m.pk }}" class="btn btn-outline-primary btn-sm">Add Contribution</a>
-                                </li>
-                            {% empty %}
-                                <li class="list-group-item small-muted">Every member has contributed</li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="card card-shadow">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <div>
-                            <strong>Roles</strong>
-                            <div class="small-muted">Total roles: <strong>{{ total_roles }}</strong></div>
-                        </div>
-                        <a href="{% url 'roles:role_list' %}" class="btn btn-secondary btn-sm">Manage Roles</a>
-                    </div>
-                    <div class="card-body">
-                        <div class="section-title">Assigned Roles</div>
-                        <ul class="list-group list-group-flush">
-                            {% for role in roles %}
-                                <li class="list-group-item">
-                                    <a href="{% url 'members:member_detail' role.member.pk %}" class="fw-bold">{{ role.member.full_name }}</a>
-                                    <div class="list-item-meta">{{ role.name }}</div>
-                                </li>
-                            {% empty %}
-                                <li class="list-group-item small-muted">No roles assigned</li>
-                            {% endfor %}
-                        </ul>
-
-                        <div class="section-title">Quick Actions</div>
-                        <div class="d-flex gap-2">
-                            <a href="{% url 'roles:role_create' %}" class="btn btn-outline-secondary btn-sm">Add Role</a>
-                            <a href="{% url 'members:member_create' %}" class="btn btn-outline-primary btn-sm">Add Member</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Events and Recent Attendance row -->
-        <div class="row mt-4 g-3">
-            <div class="col-lg-6">
-                <div class="card card-shadow">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <strong>Upcoming Events</strong>
-                        <a href="{% url 'events:event_list' %}" class="btn btn-info btn-sm">Manage Events</a>
-                    </div>
-                    <div class="card-body">
-                        <ul class="list-group list-group-flush">
-                            {% for e in upcoming_events %}
-                                <li class="list-group-item">
-                                    <div class="d-flex justify-content-between">
-                                        <div>
-                                            <strong>{{ e.title }}</strong>
-                                            <div class="list-item-meta">{{ e.date }} at {{ e.time }} — {{ e.venue }}</div>
-                                        </div>
-                                        <div class="text-end">
-                                            <a href="{% url 'events:event_detail' e.pk %}" class="btn btn-outline-info btn-sm">View</a>
-                                        </div>
-                                    </div>
-                                </li>
-                            {% empty %}
-                                <li class="list-group-item small-muted">No upcoming events</li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="card card-shadow">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <strong>Recent Attendance</strong>
-                        <a href="{% url 'attendance:attendance_list' %}" class="btn btn-success btn-sm">Manage Attendance</a>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-sm table-hover">
-                                <thead class="table-light">
-                                    <tr><th>Member</th><th>Event</th><th>Status</th><th>Marked At</th></tr>
-                                </thead>
-                                <tbody>
-                                    {% for record in attendance_records %}
-                                        <tr>
-                                            <td><a href="{% url 'members:member_detail' record.member.pk %}">{{ record.member.full_name }}</a></td>
-                                            <td>{{ record.event.title }}</td>
-                                            <td>
-                                                {% if record.is_present %}
-                                                    <span class="text-success"><i class="bi bi-check-circle-fill"></i> Present</span>
-                                                {% else %}
-                                                    <span class="text-danger"><i class="bi bi-x-circle-fill"></i> Absent</span>
-                                                {% endif %}
-                                            </td>
-                                            <td>{{ record.marked_at|date:"Y-m-d H:i" }}</td>
-                                        </tr>
-                                    {% empty %}
-                                        <tr><td colspan="4" class="text-center small-muted">No attendance records</td></tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="text-center my-4 small-muted">
-            © {% now "Y" %} Ndaro-ini Youth System
-        </div>
+    <div class="nav-section">
+      <button class="btn btn-link text-white p-0 ms-3" data-bs-toggle="modal" data-bs-target="#addUserModal" style="text-align:left;">
+        <i class="bi bi-gear me-2"></i> Manage Users
+      </button>
+      <a href="{% url 'admin:logout' %}"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <div class="sidebar-footer">
+      <a href="{% url 'members:member_create' %}" class="btn btn-sm btn-light w-100 mb-2"><i class="bi bi-plus-circle me-2"></i> Add Member</a>
+      <a href="{% url 'roles:role_create' %}" class="btn btn-sm btn-light w-100"><i class="bi bi-person-plus me-2"></i> Add Role</a>
+    </div>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-outline-secondary d-lg-none" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+      <div class="search-wrap">
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+          <input id="searchInput" class="form-control" placeholder="Search members, roles, events...">
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
+        <i class="bi bi-person-plus"></i> Add User
+      </button>
+      <button class="btn btn-outline-secondary" onclick="toggleDarkMode()"><i class="bi bi-moon"></i></button>
+    </div>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-md-3"><div class="card kpi text-bg-primary card-compact"><div class="d-flex justify-content-between align-items-center"><div><div class="small-muted">Expected</div><h4 id="expectedCounter">{{ total_expected }}</h4></div><i class="bi bi-cash stat-icon"></i></div></div></div>
+    <div class="col-sm-6 col-md-3"><div class="card kpi text-bg-success card-compact"><div class="d-flex justify-content-between align-items-center"><div><div class="small-muted">Received</div><h4 id="receivedCounter">{{ total_received }}</h4></div><i class="bi bi-check-circle stat-icon"></i></div></div></div>
+    <div class="col-sm-6 col-md-3"><div class="card kpi text-bg-danger card-compact"><div class="d-flex justify-content-between align-items-center"><div><div class="small-muted">Balance</div><h4 id="balanceCounter">{{ total_balance }}</h4></div><i class="bi bi-exclamation-circle stat-icon"></i></div></div></div>
+    <div class="col-sm-6 col-md-3"><div class="card kpi text-bg-info card-compact"><div class="d-flex justify-content-between align-items-center"><div><div class="small-muted">Attendance</div><h4 id="memberCounter">{{ attendance_percentage }}%</h4></div><i class="bi bi-graph-up stat-icon"></i></div></div></div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card p-3"><h5>Finance Overview</h5><canvas id="financeChart" style="height:260px"></canvas></div>
+      <div class="card p-3 mt-3">
+        <h5>Members With Balance</h5>
+        <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Name</th><th>Expected</th><th>Paid</th><th class="text-end">Balance</th></tr></thead><tbody id="memberTable">{% for m in members_with_balances %}<tr data-balance="{{ m.balance }}" data-name="{{ m.full_name|lower }}"><td><a href="{% url 'members:member_detail' m.pk %}">{{ m.full_name }}</a></td><td>{{ m.total_amount }}</td><td>{{ m.total_paid }}</td><td class="text-danger fw-bold text-end">{{ m.balance }}</td></tr>{% endfor %}</tbody></table></div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card p-3 mb-3">
+        <h5>Upcoming Events</h5>
+        <ul class="list-group list-group-flush">{% for e in upcoming_events %}<li class="list-group-item d-flex justify-content-between align-items-start"><div><div class="fw-semibold">{{ e.title }}</div><div class="small-muted">{{ e.date }} • {{ e.venue }}</div></div><div><a href="{% url 'events:event_detail' e.pk %}" class="btn btn-sm btn-outline-secondary">Details</a></div></li>{% empty %}<li class="list-group-item">No upcoming events</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOAT BUTTON -->
+<a href="{% url 'members:member_create' %}" class="btn btn-primary fab"><i class="bi bi-plus"></i></a>
+
+<!-- ADD USER MODAL -->
+<div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form method="post" action="{% url 'members:user_create' %}">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-person-plus"></i> Add User</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          {% include "members/user_form.html" with form=user_form %}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Chart
+const ctx = document.getElementById('financeChart')?.getContext('2d');
+window.financeChart = ctx ? new Chart(ctx,{
+  type:'bar',
+  data:{labels:['Expected','Received','Balance'],datasets:[{label:'KES',data:[{{ total_expected }},{{ total_received }},{{ total_balance }}],backgroundColor:['rgba(13,110,253,0.85)','rgba(25,135,84,0.85)','rgba(220,53,69,0.85)'],borderRadius:6,barThickness:28}]},
+  options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}
+}) : null;
+
+// Dark mode
+function toggleDarkMode(){ document.body.classList.toggle('dark-mode'); localStorage.setItem('darkMode', document.body.classList.contains('dark-mode')); }
+if(localStorage.getItem('darkMode') === 'true'){ document.body.classList.add('dark-mode'); }
+
+// Sidebar toggle
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
+
+// Search filter
+const searchInput = document.getElementById('searchInput');
+const memberRows = Array.from(document.querySelectorAll('#memberTable tr'));
+searchInput?.addEventListener('input',()=>{ const q=searchInput.value.toLowerCase(); memberRows.forEach(r=>{ r.style.display=r.dataset.name.includes(q)?'':'none'; }); });
+</script>
 </body>
 </html>

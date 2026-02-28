@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-lg border-0">
+    <div class="card-header bg-gradient d-flex justify-content-between align-items-center" 
+         style="background: linear-gradient(90deg, #007bff, #6610f2); color: white;">
+      <h4 class="mb-0"><i class="bi bi-people-fill"></i> Roles Management</h4>
+      <a href="{% url 'roles:role_create' %}" class="btn btn-light btn-sm shadow-sm">
+        <i class="bi bi-plus-circle"></i> Add Role
+      </a>
+    </div>
+
+    <div class="card-body">
+      <!-- Search and Filters -->
+      <form method="get" class="row g-3 mb-3">
+        <div class="col-md-6">
+          <input type="text" name="q" value="{{ request.GET.q }}" 
+                 class="form-control" placeholder="Search roles or members...">
+        </div>
+        <div class="col-md-4">
+          <select name="member_filter" class="form-select">
+            <option value="">Filter by member</option>
+            {% for member in members %}
+              <option value="{{ member.id }}" {% if request.GET.member_filter == member.id|stringformat:"s" %}selected{% endif %}>
+                {{ member.full_name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+        </div>
+      </form>
+
+      {% if roles %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th scope="col">Role Name</th>
+                <th scope="col">Assigned Member</th>
+                <th scope="col" class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for role in roles %}
+                <tr>
+                  <td><strong>{{ role.name }}</strong></td>
+                  <td>
+                    {% if role.member %}
+                      <span class="badge bg-primary">{{ role.member.full_name }}</span>
+                    {% else %}
+                      <span class="badge bg-secondary">Unassigned</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-end">
+                    <a href="{% url 'roles:role_detail' role.pk %}" class="btn btn-outline-info btn-sm">
+                      <i class="bi bi-eye"></i> View
+                    </a>
+                    <a href="{% url 'roles:role_update' role.pk %}" class="btn btn-outline-secondary btn-sm">
+                      <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <a href="{% url 'roles:role_delete' role.pk %}" class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-trash"></i> Delete
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info text-center">
+          <i class="bi bi-info-circle"></i> No roles found.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
